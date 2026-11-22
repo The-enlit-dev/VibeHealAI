@@ -18,7 +18,7 @@ export function parsePackageJson(text: string): PackageFactsOutcome {
   }
   let data: unknown;
   try {
-    data = JSON.parse(text.replace(/^﻿/, ""));
+    data = JSON.parse(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
   } catch {
     return { ok: false, message: "That isn't valid JSON. Paste the whole contents of your package.json, or leave this box empty." };
   }

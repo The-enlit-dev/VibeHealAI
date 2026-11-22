@@ -1,4 +1,3 @@
-/* global document, window */
 // Content studio: opens GitHub's web editor with a new blog post ready to edit (DEC-32).
 // The post is a Markdown file in site/blog/; Netlify regenerates the site when it is merged.
 // Nothing is sent anywhere from this page: it only builds a link to GitHub.

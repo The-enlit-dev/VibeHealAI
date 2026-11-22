@@ -152,7 +152,7 @@ describe("sitemap.xml and robots.txt", () => {
       expect(xml.trim().endsWith("</urlset>")).toBe(true);
       const urls = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/url>/g)];
       const expected = [
-        ...["/", "/faq/", "/about/", "/privacy/", "/blog/"].map((p) => `${build.base}${p}`),
+        ...["/", "/faq/", "/about/", "/privacy/", "/fix/", "/blog/"].map((p) => `${build.base}${p}`),
         ...posts.map((p) => `${build.base}/blog/${p.slug}/`),
       ];
       expect(urls.map((m) => m[1])).toEqual(expected);

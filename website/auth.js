@@ -1,4 +1,3 @@
-/* global document, window */
 // Sign-in for the public website, using Clerk (DEC-31, DEC-32).
 // Clerk's own scripts load first (deferred, from the Clerk Frontend API host in brand.json).
 // If they fail to load, the header shows no account controls and signed-in pages say so.

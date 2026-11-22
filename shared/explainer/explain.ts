@@ -17,7 +17,7 @@ function limitForAnalysis(text: string): { text: string; shortened: boolean } {
 }
 
 export function analyze(input: AnalyzeInput): AnalyzeOutcome {
-  const errorText = typeof input.errorText === "string" ? input.errorText.replace(/\u0000/g, "") : "";
+  const errorText = typeof input.errorText === "string" ? input.errorText.replaceAll("\u0000", "") : "";
   if (errorText.trim().length < 3) {
     return { ok: false, field: "errorText", message: "Paste the error you want explained." };
   }
