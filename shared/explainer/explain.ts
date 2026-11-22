@@ -34,7 +34,7 @@ export function analyze(input: AnalyzeInput): AnalyzeOutcome {
     command = redactText(cleaned).text;
   }
 
-  let facts: ProjectFacts | undefined;
+  let facts: ProjectFacts | undefined = input.facts;
   if (input.packageJson !== undefined && input.packageJson.trim() !== "") {
     const parsed = parsePackageJson(input.packageJson);
     if (!parsed.ok) return { ok: false, field: "packageJson", message: parsed.message };

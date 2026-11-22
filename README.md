@@ -24,6 +24,7 @@ There is **no built-in AI**. Users run their own AI tool, such as Claude Code, a
 | Vercel, Netlify, Supabase, Figma, Stripe, Shopify, Notion, Slack | **Coming soon:** catalog entries only, and they cannot be connected |
 | Core broken-project workflow (Project Gate, script runner, snapshots, diff review, undo, handoff brief) | **Not implemented yet** (milestones M1–M4) |
 | **V1 Error Explainer** at `/fix/` (paste an error: offline rule-based explanation, secret redaction, copy-ready AI brief) | **Built; tested locally** (browser test + unit tests). **Not deployed.** See [docs/V1.md](./docs/V1.md) |
+| **V1 command line** (`vibeheal inspect / run / explain`): Project Gate, Inspector, Script Runner feeding the explainer | **Built; tested on Linux** (24 tests and a manual run). Not tested on Windows. See [docs/V1.md](./docs/V1.md) |
 | Hosting | **None.** The backend runs locally only. Nothing is deployed |
 
 ## Local setup

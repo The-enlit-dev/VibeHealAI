@@ -50,6 +50,8 @@ export interface AnalyzeInput {
   command?: string;
   /** Pasted package.json text. Optional. */
   packageJson?: string;
+  /** Facts the caller already has (the command line reads them itself). Ignored if packageJson is given. */
+  facts?: ProjectFacts;
 }
 
 export type AnalyzeField = "errorText" | "command" | "packageJson";

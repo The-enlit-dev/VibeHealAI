@@ -35,7 +35,7 @@ export function analyze(input              )                 {
     command = redactText(cleaned).text;
   }
 
-  let facts                          ;
+  let facts                           = input.facts;
   if (input.packageJson !== undefined && input.packageJson.trim() !== "") {
     const parsed = parsePackageJson(input.packageJson);
     if (!parsed.ok) return { ok: false, field: "packageJson", message: parsed.message };

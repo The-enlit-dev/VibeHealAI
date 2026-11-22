@@ -65,6 +65,7 @@ P-9 (identity), P-10 (host and cost), P-12 (key management), AU-3 and a document
 ## V1 web Error Explainer (added 2026-11-11, DEC-33)
 - **Built:** the pure core in `shared/explainer/` (rules, redaction, brief) and the `/fix/` page. See [../V1.md](../V1.md).
 - **Tested locally:** unit tests and a headless-browser run of the page. Not yet deployed.
+- **Command line (2026-11-22):** Project Gate, Inspector and Script Runner exist in `cli/` with tests, so M1 and M2 are built for Linux. M1/M2 are **not** done until the path and process tests also pass on Windows.
 - **Next:** measure rule coverage against a test collection (U2); reuse the core in the desktop app with M1 to M3.
 
 ## Core safety-workflow track (unchanged from v3)
