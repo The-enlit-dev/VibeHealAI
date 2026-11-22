@@ -1,4 +1,3 @@
-/* global document, window */
 // Site header behaviour on every page: adds the scrolled state (more opaque after scrolling)
 // and the mobile menu toggle. No dependencies. Loaded with defer; without it the nav links still work.
 

@@ -10,16 +10,18 @@
   },
   "scripts": {
     "setup:env": "node scripts/setup-env.mjs",
-    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.waitlist.json --noEmit && tsc -p desktop/tsconfig.main.json --noEmit && tsc -p desktop/tsconfig.preload.json --noEmit && tsc -p desktop/tsconfig.renderer.json --noEmit",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.cli.json --noEmit && tsc -p tsconfig.waitlist.json --noEmit && tsc -p desktop/tsconfig.main.json --noEmit && tsc -p desktop/tsconfig.preload.json --noEmit && tsc -p desktop/tsconfig.renderer.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "npm run build:server && npm run build:waitlist && npm run build:desktop && node scripts/check-bundle.mjs",
+    "build": "npm run build:server && npm run build:cli && npm run build:waitlist && npm run build:desktop && node scripts/check-bundle.mjs",
     "build:server": "tsc -p tsconfig.server.json",
+    "build:cli": "tsc -p tsconfig.cli.json",
     "build:waitlist": "tsc -p tsconfig.waitlist.json",
     "build:site": "node scripts/build-site.mjs",
     "build:motion": "esbuild motion-src/landing-motion.js --bundle --minify --format=iife --target=es2019 --outfile=website/landing-motion.js",
-    "check:site": "node scripts/build-site.mjs --check",
+    "check:site": "node scripts/build-site.mjs --check && node scripts/build-fix-core.mjs --check",
+    "build:fix": "node scripts/build-fix-core.mjs",
     "site:dev": "npm run build:waitlist && node --env-file-if-exists=.env.waitlist dist/waitlist/cli.js serve",
     "waitlist:report": "npm run build:waitlist && node dist/waitlist/cli.js report",
     "waitlist:export": "npm run build:waitlist && node dist/waitlist/cli.js export",
@@ -29,7 +31,8 @@
     "start:desktop": "electron .",
     "dev:desktop": "npm run build:desktop && npm run start:desktop",
     "check": "npm run typecheck && npm run lint && npm run check:site && npm test && npm run build",
-    "waitlist:hash-password": "npm run build:waitlist && node dist/waitlist/cli.js hash-password"
+    "waitlist:hash-password": "npm run build:waitlist && node dist/waitlist/cli.js hash-password",
+    "cli": "npm run build:cli && node dist/cli/cli/index.js"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -48,5 +51,8 @@
   "dependencies": {
     "react": "19.1.10",
     "react-dom": "19.1.10"
+  },
+  "bin": {
+    "vibeheal": "dist/cli/cli/index.js"
   }
 }

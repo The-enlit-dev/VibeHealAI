@@ -1,4 +1,3 @@
-/* global document, window */
 // Waitlist form behaviour for the public website.
 // On the hosted site, signups go to Netlify Forms (form "waitlist", URL-encoded POST).
 // On the local preview (npm run site:dev on localhost), they go to the waitlist

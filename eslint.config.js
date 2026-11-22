@@ -10,7 +10,7 @@ const noDesktop = { group: ["**/desktop/**"], message: "Desktop code must not be
 const noMain = { group: ["**/main/**"], message: "The renderer must not import main-process code (WN-3)." };
 
 export default tseslint.config(
-  { ignores: ["dist/**", "node_modules/**", "coverage/**", ".vibeheal-data/**", ".brixo-data/**"] },
+  { ignores: ["dist/**", "node_modules/**", "coverage/**", ".vibeheal-data/**", ".brixo-data/**", "website/fix-core/**", "website/landing-motion.js"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -43,6 +43,11 @@ export default tseslint.config(
     // The sandboxed preload is CommonJS; `import x = require()` is the correct form there.
     files: ["desktop/preload/**/*.cts"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
+    // Browser scripts of the public site (generated and minified files are ignored above).
+    files: ["website/**/*.js", "motion-src/**/*.js"],
+    languageOptions: { globals: { ...globals.browser } },
   },
   {
     files: ["scripts/**/*.mjs"],
